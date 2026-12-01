@@ -1,0 +1,18 @@
+resources:
+  jobs:
+    New_Job_2026_12_02_01_56_10:
+      name: rag_chatbot_pipeline
+      tasks:
+        - task_key: Ingest_chunking
+          notebook_task:
+            notebook_path: ../src/Ingest_chunking.ipynb
+            source: WORKSPACE
+        - task_key: VS_index
+          depends_on:
+            - task_key: Ingest_chunking
+          notebook_task:
+            notebook_path: ../src/VS_index.ipynb
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED

@@ -1,0 +1,13 @@
+command: ["streamlit", "run", "app.py", "--server.port", "8000", "--server.address", "0.0.0.0"]
+
+env:
+  - name: LLM_ENDPOINT
+    valueFrom: chat-endpoint        # resolves to ${var.chat_model} from the resource above
+  - name: VS_ENDPOINT
+    value: rag_vs_endpoint
+  - name: VS_INDEX
+    value: rag_chatbot_dev.bronze.rag_chatbot_index
+  - name: TEXT_COLUMN
+    value: chunk_text               # change to your chunk text column
+  - name: SOURCE_COLUMN
+    value: file_name                 # column holding the PDF name/path (source table has file_name, not source)
